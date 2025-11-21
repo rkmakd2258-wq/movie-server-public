@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: movie-server
+
+movie:
+  api:
+    key: 779346e0e404aca0c7b8ec2915b963d3
