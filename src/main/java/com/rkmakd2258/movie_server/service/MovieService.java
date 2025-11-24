@@ -15,7 +15,6 @@ import java.util.ArrayList;
 public class MovieService {
 
     final String boxOfficeUrl = "http://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json";
-    final String movieDetailUrl = "http://www.kobis.or.kr/kobisopenapi/webservice/rest/movie/searchMovieInfo.json";
     @Value("${movie.api.key}")
     String key;
 
@@ -45,21 +44,13 @@ public class MovieService {
         ArrayList<Movie> movieArrayList = new ArrayList<>();
         for( BoxOfficeResponse.DailyBoxOffice dailyBoxOffice : movieResponse.boxOfficeResult.dailyBoxOfficeList ){
             Movie movie = new Movie();
-            movie.movieId = Integer.parseInt(dailyBoxOffice.movieCd);
             movie.title = dailyBoxOffice.movieNm;
             movie.openDate = dailyBoxOffice.openDt;
             movie.count = Integer.parseInt( dailyBoxOffice.audiCnt ) ;
-            movie.salesAmount = Long.parseLong(dailyBoxOffice.salesAmt);
             movieArrayList.add(movie);
         }
 
         response.movieList = movieArrayList;
         return response;
-    }
-
-    public  getMovie(Integer movieId) {
-        URI uri = UriComponentsBuilder.fromUriString(movieDetailUrl).queryParam("key", key).queryParam("movieCd", movieId).build().encode().toUri();
-
-        Mo = movieWebClient.get().uri(uri).retrieve().bodyToMono(MovieInfoResult.class).block();
     }
 }
