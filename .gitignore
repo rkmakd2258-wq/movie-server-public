@@ -33,3 +33,5 @@ build/
 .vscode/
 
 src/main/resources/application.yaml
+
+src/main/java/com/rkmakd2258/movie_server/config/
